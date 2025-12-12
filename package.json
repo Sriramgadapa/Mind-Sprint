@@ -1,0 +1,29 @@
+{
+    "name": "fitquest",
+    "version": "1.0.0",
+    "description": "FitQuest - GPS Territory Conquest Game",
+    "scripts": {
+        "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "dev:backend": "cd backend && npm run start:dev",
+        "dev:frontend": "http-server -p 8080 -o /demo.html",
+        "build": "npm run build:backend",
+        "build:backend": "cd backend && npm run build",
+        "start": "pm2 start ecosystem.config.js",
+        "stop": "pm2 stop ecosystem.config.js",
+        "restart": "pm2 restart ecosystem.config.js",
+        "logs": "pm2 logs",
+        "deploy": "powershell -ExecutionPolicy Bypass -File ./deploy.ps1"
+    },
+    "keywords": [
+        "fitness",
+        "gps",
+        "game",
+        "territory"
+    ],
+    "author": "FitQuest Team",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "http-server": "^14.1.1"
+    }
+}

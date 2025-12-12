@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: fitquest-api
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 6543
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: postgres
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        value: 6379
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: 15m
+      - key: REFRESH_TOKEN_EXPIRATION
+        value: 7d
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: H3_RESOLUTION
+        value: 10
+      - key: BUFFER_RADIUS_METERS
+        value: 5
+      - key: TAKEOVER_THRESHOLD_PERCENT
+        value: 30
+      - key: DEFENSE_PERIOD_HOURS
+        value: 24
+      - key: VULNERABLE_PERIOD_HOURS
+        value: 48
+      - key: MAX_WALKING_SPEED_KMH
+        value: 15
+      - key: MIN_GPS_ACCURACY_METERS
+        value: 20
+      - key: MIN_POINT_DISTANCE_METERS
+        value: 3
+      - key: TRUST_SCORE_NEW_ACCOUNT
+        value: 50
+      - key: TRUST_SCORE_THRESHOLD
+        value: 30
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 60000
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: 100
+
